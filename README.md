@@ -1,58 +1,151 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# student-portal-laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel project demonstrating the use of Blade templating engine, including reusable layout templates, partial views, conditional statements, and loop rendering.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Overview
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+This project was developed as part of a laboratory activity focused on Laravel Blade templates. It demonstrates core Blade features through a Student Portal interface, including displaying data passed from routes, conditional logic based on scores, and looping through a list of students — all sharing a single reusable layout template.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Requirements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.2 or higher
+- Composer
+- Laravel 13.x
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Installation
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Clone the repository:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/Joshua-Yel/student-portal-laravel.git
+cd student-portal-laravel
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Install PHP dependencies:
 
-## Contributing
+```bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Copy the environment file and generate the application key:
 
-## Code of Conduct
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Start the development server:
 
-## Security Vulnerabilities
+```bash
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+The application will be available at `http://127.0.0.1:8000`.
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Project Structure
+
+```
+student-portal/
+├── resources/views/
+│   ├── layouts/
+│   │   └── app.blade.php         # Main layout template used by all pages
+│   ├── partials/
+│   │   └── navbar.blade.php      # Navigation partial included in layout
+│   ├── display.blade.php         # Displaying Data page
+│   ├── conditionals.blade.php    # Conditionals page
+│   └── loops.blade.php           # Loops page
+├── routes/
+│   └── web.php                   # All application routes with data passed to views
+```
+
+---
+
+## Features
+
+### Layout Template
+
+A single master layout (`layouts/app.blade.php`) is shared across all pages. It contains the page title, navigation bar, a `@yield('content')` section for page-specific content, and a footer.
+
+### Navigation Partial
+
+The navigation bar is extracted into a separate partial file (`partials/navbar.blade.php`) and included in the layout using `@include('partials.navbar')`. It contains links to all three pages.
+
+### Displaying Data Page
+
+Route: `/display`
+
+Demonstrates passing data from a route to a Blade view using `compact()`. Displays a student's full profile including name, student ID, course, year level, email, and enrollment status in a structured table.
+
+### Conditionals Page
+
+Route: `/conditionals`
+
+Demonstrates Blade `@if`, `@elseif`, and `@else` directives. Evaluates a student score against the following grading scale:
+
+| Score Range | Result |
+|-------------|--------|
+| 90 and above | Excellent |
+| 75 to 89 | Passed |
+| Below 75 | Failed |
+
+### Loops Page
+
+Route: `/loops`
+
+Demonstrates the Blade `@foreach` directive by iterating through a list of students. Displays each student's number, name, course, and year level in a formatted table. The numbering is handled using the loop index (`$index + 1`).
+
+---
+
+## Student Tasks Completed
+
+| Task | Description | Status |
+|------|-------------|--------|
+| Task 1 | Added two more students to the loops page | Done |
+| Task 2 | Modified loop page to display numbered students | Done |
+| Task 3 | Improved conditional logic with three-tier grading | Done |
+| Task 4 | Added footer section to the layout template | Done |
+
+---
+
+## Screenshots
+
+### Displaying Data Page
+
+<img width="1915" height="1038" alt="image" src="https://github.com/user-attachments/assets/248afa29-58d1-4c96-99f1-5e67d524742f" />
+
+
+### Conditionals Page
+
+<img width="1918" height="1034" alt="image" src="https://github.com/user-attachments/assets/a58a9555-d3a4-45c9-984e-965d5aaab618" />
+
+
+### Loops Page
+
+<img width="1913" height="1035" alt="image" src="https://github.com/user-attachments/assets/a78d20c5-dfb5-4f0b-9c1f-9bdcbececd7d" />
+
+
+---
+
+## Routes
+
+```php
+Route::get('/display', function () { ... });
+Route::get('/conditionals', function () { ... });
+Route::get('/loops', function () { ... });
+```
+
+---
+
+## Built With
+
+- [Laravel 13](https://laravel.com)
+- [Blade Templating Engine](https://laravel.com/docs/blade)
+- SQLite
